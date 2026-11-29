@@ -1,0 +1,822 @@
+{
+  "date_info": {
+    "date_str": "2026-11-27",
+    "prev_date_str": "2026-11-26",
+    "display": "2026年11月27日",
+    "weekday": "星期五",
+    "prev_display": "2026年11月26日"
+  },
+  "generated_at": "2026-11-29T20:02:03.735428",
+  "market_indices": [
+    {
+      "name": "S&P 500",
+      "symbol": "SPX",
+      "price": 7297.49,
+      "change": 114.71,
+      "change_pct": 1.6,
+      "prev_close": 7182.78
+    },
+    {
+      "name": "道瓊工業",
+      "symbol": "DJI",
+      "price": 50774.94,
+      "change": 591.99,
+      "change_pct": 1.18,
+      "prev_close": 50182.95
+    },
+    {
+      "name": "納斯達克",
+      "symbol": "IXIC",
+      "price": 24129.5,
+      "change": 543.7,
+      "change_pct": 2.31,
+      "prev_close": 23585.8
+    },
+    {
+      "name": "VIX 恐慌指數",
+      "symbol": "VIX",
+      "price": 23.81,
+      "change": -2.99,
+      "change_pct": -11.16,
+      "prev_close": 26.8
+    },
+    {
+      "name": "10年期公債殖利率",
+      "symbol": "TNX",
+      "price": 4.94,
+      "change": 0.09,
+      "change_pct": 1.82,
+      "prev_close": 4.85
+    },
+    {
+      "name": "羅素2000",
+      "symbol": "RUT",
+      "price": 2750.3,
+      "change": 46.24,
+      "change_pct": 1.71,
+      "prev_close": 2704.06
+    }
+  ],
+  "hot_stocks": [
+    {
+      "symbol": "DJT",
+      "name": "Trump Media & Technology",
+      "price": 3.96,
+      "change": 0.31,
+      "change_pct": 8.49,
+      "prev_close": 3.65
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron",
+      "price": 646.95,
+      "change": 45.7,
+      "change_pct": 7.6,
+      "prev_close": 601.25
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir",
+      "price": 172.17,
+      "change": 8.58,
+      "change_pct": 5.24,
+      "prev_close": 163.59
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla",
+      "price": 400.0,
+      "change": 19.86,
+      "change_pct": 5.22,
+      "prev_close": 380.14
+    },
+    {
+      "symbol": "AMD",
+      "name": "AMD",
+      "price": 424.54,
+      "change": 18.51,
+      "change_pct": 4.56,
+      "prev_close": 406.03
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon",
+      "price": 254.12,
+      "change": 9.69,
+      "change_pct": 3.96,
+      "prev_close": 244.43
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom",
+      "price": 312.34,
+      "change": 11.48,
+      "change_pct": 3.82,
+      "prev_close": 300.86
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms",
+      "price": 628.96,
+      "change": 19.07,
+      "change_pct": 3.13,
+      "prev_close": 609.89
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple",
+      "price": 358.54,
+      "change": 2.96,
+      "change_pct": 0.83,
+      "prev_close": 355.58
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA",
+      "price": 150.49,
+      "change": 1.19,
+      "change_pct": 0.8,
+      "prev_close": 149.3
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet",
+      "price": 274.96,
+      "change": 1.86,
+      "change_pct": 0.68,
+      "prev_close": 273.1
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "price": 492.85,
+      "change": 2.92,
+      "change_pct": 0.6,
+      "prev_close": 489.93
+    }
+  ],
+  "sector_performance": [
+    {
+      "symbol": "XLK",
+      "name": "科技",
+      "price": 160.15,
+      "change": 4.36,
+      "change_pct": 2.8,
+      "prev_close": 155.79
+    },
+    {
+      "symbol": "XLY",
+      "name": "非必需消費",
+      "price": 119.97,
+      "change": 2.48,
+      "change_pct": 2.11,
+      "prev_close": 117.49
+    },
+    {
+      "symbol": "XLB",
+      "name": "原物料",
+      "price": 52.15,
+      "change": 0.94,
+      "change_pct": 1.84,
+      "prev_close": 51.21
+    },
+    {
+      "symbol": "XLI",
+      "name": "工業",
+      "price": 165.56,
+      "change": 2.61,
+      "change_pct": 1.6,
+      "prev_close": 162.95
+    },
+    {
+      "symbol": "XLE",
+      "name": "能源",
+      "price": 61.67,
+      "change": 0.77,
+      "change_pct": 1.26,
+      "prev_close": 60.9
+    },
+    {
+      "symbol": "XLF",
+      "name": "金融",
+      "price": 57.16,
+      "change": 0.65,
+      "change_pct": 1.15,
+      "prev_close": 56.51
+    },
+    {
+      "symbol": "XLRE",
+      "name": "房地產",
+      "price": 44.14,
+      "change": 0.28,
+      "change_pct": 0.64,
+      "prev_close": 43.86
+    },
+    {
+      "symbol": "XLP",
+      "name": "必需消費",
+      "price": 92.68,
+      "change": 0.38,
+      "change_pct": 0.41,
+      "prev_close": 92.3
+    },
+    {
+      "symbol": "XLV",
+      "name": "醫療保健",
+      "price": 184.2,
+      "change": 0.52,
+      "change_pct": 0.28,
+      "prev_close": 183.68
+    },
+    {
+      "symbol": "XLU",
+      "name": "公用事業",
+      "price": 43.73,
+      "change": 0.12,
+      "change_pct": 0.28,
+      "prev_close": 43.61
+    }
+  ],
+  "news": {
+    "yahoo": [],
+    "cnbc": [
+      {
+        "title": "AI data center boom strains construction labor across the U.S.",
+        "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+        "description": "CNBC traveled to Abilene, Texas to see how the AI data center construction boom is impacting the local economy in both positive and negative ways.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 14:00:01 GMT",
+        "has_description": true
+      },
+      {
+        "title": "The Iran war could shatter rising expectations of surplus oil supply in coming months",
+        "url": "https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html",
+        "description": "Oil prices have sold off in November as investors see a recovery in Middle East exports leading to surpluses for the first time since the war began.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 14:34:51 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Voting underway in Spain’s election that could pull Madrid closer to Trump’s Washington",
+        "url": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
+        "description": "Spanish voters head to the polls on Sunday for a snap election that could bring socialist Prime Minister Pedro Sánchez's eight years in power to an end.",
+        "source": "CNBC",
+        "published": "Sun, 29 Nov 2026 09:49:53 GMT",
+        "has_description": true
+      },
+      {
+        "title": "K-beauty’s global boom draws investors — but can the growth last?",
+        "url": "https://www.cnbc.com/2026/11/29/k-beauty-south-korea-us-investors.html",
+        "description": "From snail mucin to salmon DNA, K-beauty has become a global superstar, and U.S. investors are testing whether the viral boom is worth cashing in on.",
+        "source": "CNBC",
+        "published": "Sun, 29 Nov 2026 06:00:02 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+        "url": "https://www.cnbc.com/2026/11/27/black-friday-2026-inflation-value-deals.html",
+        "description": "Even as consumers face macroeconomic headwinds, retailers are expecting robust holiday spending through Black Friday and beyond.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 22:00:57 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
+        "url": "https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html",
+        "description": "The Kingdom is moving from \"spending and delivery at any cost\" to \"spending and delivery at the right cost,\" Economic Minister Faisal Alibrahim told CNBC.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 06:00:01 GMT",
+        "has_description": true
+      },
+      {
+        "title": "AI shopping agents are having a moment, but Amazon and a growing number of sites threaten to stunt their growth",
+        "url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+        "description": "AI shopping agents from OpenAI, Meta, Google and Instinct promise to help users shop, but they're hitting roadblocks at Amazon and other retailers.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 16:43:14 GMT",
+        "has_description": true
+      },
+      {
+        "title": "The doctor, the patient and the smartwatch: What physicians think of the third voice at your appointment",
+        "url": "https://www.cnbc.com/make-it/2026/11/28/wearable-health-trackers-doctors.html",
+        "description": "Many Americans use a smartwatch or fitness tracker to collect their health data, and doctors say the devices are increasingly becoming part of annual checkups.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 13:00:02 GMT",
+        "has_description": true
+      },
+      {
+        "title": "AI is tackling one of healthcare’s least glamorous problems: The staff rota",
+        "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
+        "description": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork.",
+        "source": "CNBC",
+        "published": "Sun, 29 Nov 2026 06:00:02 GMT",
+        "has_description": true
+      },
+      {
+        "title": "He fought the Education Department — and won back his student loan forgiveness credit. What other borrowers can learn",
+        "url": "https://www.cnbc.com/2026/11/28/pslf-payment-count-errors-borrower-restored-credit.html",
+        "description": "After the Education Department cut his PSLF count, Nicholas Yund fought to restore it, documenting his payments and seeking help from lawmakers.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 14:34:57 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
+        "url": "https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html",
+        "description": "A cryptocurrency tied to the Trump family-backed World Liberty Financial has lost more than half of its value over the past day.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 21:25:53 GMT",
+        "has_description": true
+      },
+      {
+        "title": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls",
+        "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+        "description": "Centcom denied a claim by the head of Iran's navy that his country's forces struck the USS Abraham Lincoln aircraft carrier on the first day of the war.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 14:06:43 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
+        "url": "https://www.cnbc.com/2026/11/28/berkshire-utility-wildfire-claims.html",
+        "description": "Berkshire Hathaway's PacifiCorp and attorneys for thousands of plaintiffs are welcoming a decision by Oregon's Supreme Court to widen its review of a 2023 lower court trial in which a jury awarded more than one billion in damages over four wildfires in 2020.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 13:46:46 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Jensen Huang's return did little to ease AI jitters. We used the weakness to buy",
+        "url": "https://www.cnbc.com/investingclub/2026/11/27/jensen-huangs-return-did-little-to-ease-ai-jitters-we-bought-on-weakness.html",
+        "description": "Jensen Huang's return sparked a fleeting AI rally, but persistent market volatility gave us another opportunity to put cash to work.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 18:46:20 GMT",
+        "has_description": true
+      },
+      {
+        "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+        "url": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+        "description": "The November sell-off has so far pushed the S&P 500 into a correction. History shows that a correction doesn't always lead to a bear market, or a recession.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 13:21:56 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Trump demands probe into 'record setting error' after third-quarter GDP data gets massive revision higher",
+        "url": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html",
+        "description": "President Donald Trump on Thursday deemed the latest gross domestic product revision a mistake, claiming that it should be \"immediately investigated.\"",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 15:52:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "New car prices are at a record high. Here's where to look for deals",
+        "url": "https://www.cnbc.com/2026/11/27/new-car-buying-deals-buying-tips.html",
+        "description": "While the average price of a new car hit $51,109 in October, according to Kelley Blue Book, many buyers are spending far less on their purchase. Here's how.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 13:15:01 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
+        "url": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html",
+        "description": "Dangote Refinery’s IPO could value the company at about $47 billion, in what is expected to be Africa’s biggest stock market listing.",
+        "source": "CNBC",
+        "published": "Sat, 28 Nov 2026 06:00:01 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike",
+        "url": "https://www.cnbc.com/2026/11/25/kevin-warsh-greenspan-fed-rates-ai-inflation.html",
+        "description": "Alan Greenspan famously held the line on interest rates because he believed in the productivity promise of the internet boom. Why can't Kevin Warsh do the same?",
+        "source": "CNBC",
+        "published": "Wed, 25 Nov 2026 21:56:43 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Budget airline Norse Atlantic files for bankruptcy in Europe after failing to secure funding",
+        "url": "https://www.cnbc.com/2026/11/27/norse-atlantic-bankruptcy-fuel-costs.html",
+        "description": "Budget carrier Norse Atlantic filed for bankruptcy Friday, saying it failed to secure funding after soaring fuel costs strained the company's operations.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 18:20:32 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Chinese chip stocks notch biggest ever one-day gains as Beijing signals broader market support",
+        "url": "https://www.cnbc.com/2026/11/27/china-chip-stocks-beijing-market-support.html",
+        "description": "Chinese stocks rebounded sharply after a rare intraday state media readout cheered investors as top policymakers pledged market liquidity support.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 10:13:44 GMT",
+        "has_description": true
+      },
+      {
+        "title": "SpaceX shares jump over 4% amid tech rally and after Musk says he will expand on Trump Account share donations",
+        "url": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html",
+        "description": "SpaceX shares jumped in trading Friday after Elon Musk said on X that he would donate shares to American children every year.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 18:24:06 GMT",
+        "has_description": true
+      },
+      {
+        "title": "EU leaders fail to break $1.7 trillion budget deadlock as political pressure mounts",
+        "url": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html",
+        "description": "EU leaders failed to break a deadlock over the bloc’s budget, with talks set to resume in December as a key deadline looms.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 14:12:55 GMT",
+        "has_description": true
+      },
+      {
+        "title": "The Tech Download: Will Jensen Huang’s return be the spark the shaky AI market needs?",
+        "url": "https://www.cnbc.com/2026/11/27/tech-download-jensen-huang-ai-market.html",
+        "description": "AI stocks have fallen in recent times as investors question the sustainability of the AI boom.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 12:00:22 GMT",
+        "has_description": true
+      },
+      {
+        "title": "'The Traitors' ended with a $246,300 prize—here's who won and what they told us about spending it",
+        "url": "https://www.cnbc.com/make-it/2026/11/27/the-traitors-ends-with-246300-prize-heres-how-much-goes-to-taxes.html",
+        "description": "Winning prize money can come with some big financial decisions, including how much to set aside for taxes.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 15:49:29 GMT",
+        "has_description": true
+      },
+      {
+        "title": "It’s not just you: Durable goods are getting less reliable, from sputtering cars to glitching smart TVs",
+        "url": "https://www.cnbc.com/make-it/2026/11/27/durable-goods-reliability-cars-appliances-tvs.html",
+        "description": "A wide swath of consumer products are becoming less reliable and durable, even as their prices rise, research shows.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 16:08:10 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Two Italians killed in Kuwait drone attack; Trump says Iran war ends ‘whenever I want it’",
+        "url": "https://www.cnbc.com/2026/11/27/us-iran-war-trump-hormuz-italian-killed-trump.html",
+        "description": "Iran's foreign minister Abbas Araghchi said \"The incident is suspicious and looks like a precooked recipe for war.\"",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 03:30:23 GMT",
+        "has_description": true
+      },
+      {
+        "title": "What is ‘texture-maxxing’? The food trend putting crunch on the menu",
+        "url": "https://www.cnbc.com/2026/11/26/texture-maxxing-food-trends-gen-z.html",
+        "description": "Texture-maxxing is the latest food trend taking social media by storm as consumers, driven by aesthetics and taste, are now looking for a sensory experience too.",
+        "source": "CNBC",
+        "published": "Thu, 26 Nov 2026 13:34:51 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Planes, trains and automobiles: The best ways to beat travel fatigue—so you can come home feeling rested and fulfilled",
+        "url": "https://www.cnbc.com/make-it/2026/11/26/travel-fatigue-holiday-tips.html",
+        "description": "Visiting loved ones for the holidays? Here's how to manage the travel fatigue, from a travel expert and a sleep medicine specialist.",
+        "source": "CNBC",
+        "published": "Thu, 26 Nov 2026 13:00:01 GMT",
+        "has_description": true
+      },
+      {
+        "title": "German software firm SAP is reportedly cutting at least 10,000 jobs in AI push",
+        "url": "https://www.cnbc.com/2026/11/27/sap-job-cuts-ai-restructuring.html",
+        "description": "SAP is reportedly considering cutting 10,000 jobs as it reshapes its software business around AI.",
+        "source": "CNBC",
+        "published": "Fri, 27 Nov 2026 14:52:40 GMT",
+        "has_description": true
+      }
+    ],
+    "marketwatch": [
+      {
+        "title": "‘I’ve been a stay-at-home mom’: I’m 50 and have a chronic illness. My husband lost his job. Should he raid his 401(k)?",
+        "url": "https://www.marketwatch.com/story/ive-been-a-stay-at-home-mom-im-50-and-have-a-chronic-illness-my-husband-lost-his-job-should-he-raid-his-401-k-63e59123?mod=mw_rss_topstories",
+        "description": "“Our financial and healthcare situation has become increasingly concerning.”",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 22:30:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "I’m terrified of a market crash. Should I put $400,000 of my $1 million retirement savings into an annuity?",
+        "url": "https://www.marketwatch.com/story/were-in-our-50s-and-terrified-of-a-market-crash-should-we-put-400-000-of-our-1-million-retirement-savings-into-an-annuity-1943f240?mod=mw_rss_topstories",
+        "description": "“We have a house worth $450,000. Our combined annual income is $125,000.”",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 22:15:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "My husband spent $80,000 on a boat, yet says my plans for a $100,000 pottery studio are irresponsible. Who’s right?",
+        "url": "https://www.marketwatch.com/story/my-husband-spent-80-000-on-a-boat-yet-says-my-plans-for-a-100-000-pottery-studio-are-irresponsible-whos-right-1a69436a?mod=mw_rss_topstories",
+        "description": "“We have $2.9 million in retirement accounts. That includes some money that we inherited about 10 years ago.”",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 18:15:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "A 66-year-old nurse is facing down retirement with just $500 saved. Who’s to blame?",
+        "url": "https://www.marketwatch.com/story/a-66-year-old-nurse-faces-retirement-with-just-500-saved-whos-to-blame-4249a0fd?mod=mw_rss_topstories",
+        "description": "“Retirement is a financial status, not an age.”",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 18:03:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "We are living in perilous times if Nvidia CEO Jensen Huang dictates your 401(k) balance",
+        "url": "https://www.marketwatch.com/story/we-are-living-in-perilous-times-if-nvidias-jensen-huang-dictates-your-401-k-balance-e0942d1e?mod=mw_rss_topstories",
+        "description": "Why did a futurist with Huang’s prescient vision build a company where all roads lead to him?",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 16:00:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "I’ve been married for 58 years. It’s ‘our’ money, not ‘his’ and ‘hers.’ Why do so many couples keep their finances separate?",
+        "url": "https://www.marketwatch.com/story/ive-been-married-for-58-years-its-our-money-not-his-and-hers-why-dont-others-feel-the-same-c5745889?mod=mw_rss_topstories",
+        "description": "“My wife stopped working outside the home in 1970.”",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 15:30:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "I’m in my 70s and buying a new BMW X1. Should I put my only son on the title?",
+        "url": "https://www.marketwatch.com/story/im-in-my-70s-and-buying-a-new-bmw-x1-should-i-put-my-only-son-on-the-title-25731040?mod=mw_rss_topstories",
+        "description": "“Given my age, I never make a major new purchase without thinking about the future.”",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 15:00:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "What’s the most tax-efficient way to donate to charity?",
+        "url": "https://www.marketwatch.com/story/whats-the-most-tax-efficient-way-to-donate-to-charity-3f5864bb?mod=mw_rss_topstories",
+        "description": "How to make your donations beneficial for both you and the recipient",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 14:27:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "My husband secretly sends his ex-wife $1,500 a month after she lost her job. We have $2.4 million saved. Has he lied by omission?",
+        "url": "https://www.marketwatch.com/story/my-husband-secretly-sends-his-ex-wife-1-500-a-month-after-she-lost-her-job-we-have-2-4-million-saved-has-he-lied-by-omission-ede1972a?mod=mw_rss_topstories",
+        "description": "“He explained that he wasn’t trying to hide the payment, but his former wife lost her job in a medical billing company.”",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 14:01:00 GMT",
+        "has_description": true
+      },
+      {
+        "title": "I hate that Jensen Huang is back at Nvidia, but I love what it’s done for my 401(k). Am I a hypocrite?",
+        "url": "https://www.marketwatch.com/story/i-hate-that-jensen-huang-is-back-at-nvidia-but-i-love-what-its-done-for-my-401-k-am-i-a-hypocrite-f63c0303?mod=mw_rss_topstories",
+        "description": "Doing nothing and maintaining an even temperament is often the work of gods.",
+        "source": "MarketWatch",
+        "published": "Sat, 28 Nov 2026 13:30:00 GMT",
+        "has_description": true
+      }
+    ],
+    "wsj": [
+      {
+        "title": "Stocks Sink in Broad AI Rout Sparked by China's DeepSeek",
+        "url": "https://www.wsj.com/articles/nikkei-may-rise-as-weak-yen-raises-earnings-hopes-776a8056?mod=rss_markets_main",
+        "description": "U.S. stocks were mostly lower, with the Nasdaq leading declines as makers of AI infrastructure suffered steep falls, many in the double digits. Nvidia was down 16%.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 14:26:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Comex Gold, Silver Settle Lower",
+        "url": "https://www.wsj.com/articles/gold-edges-lower-feds-rate-decision-in-focus-09dbfceb?mod=rss_markets_main",
+        "description": "Gold settled 1.4% lower, down two of the past three sessions, and silver fell 2.5%, down three of the past four sessions.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 14:01:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "DeepSeek Won't Sink U.S. AI Titans",
+        "url": "https://www.wsj.com/articles/deepseek-us-ai-stocks-nvidia-broadcom-6cdfae81?mod=rss_markets_main",
+        "description": "Panic fueling the selloff of Nvidia, Broadcom and other tech giants is overblown.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 13:12:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Financial Services Roundup: Market Talk",
+        "url": "https://www.wsj.com/articles/financial-services-roundup-market-talk-94f52cba?mod=rss_markets_main",
+        "description": "Gain insight on Experian, SoFi Technologies and more in the latest Market Talks covering Financial Services.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 12:27:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Arabica Coffee Prices Hit Record on U.S., Colombia Tariff Spat",
+        "url": "https://www.wsj.com/articles/arabica-coffee-prices-hit-new-high-on-u-s-colombia-tariff-spat-582446fe?mod=rss_markets_main",
+        "description": "Arabica coffee prices hit a record level, as traders digested the withdrawal of President Trump’s threats to impose tariffs and economic sanctions on Colombia.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 12:20:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Swiss franc, Japanese yen Rise as DeepSeek News Boosts Safe Havens",
+        "url": "https://www.wsj.com/articles/safe-haven-currencies-strengthen-amid-fears-over-global-tariffs-9964e17a?mod=rss_markets_main",
+        "description": "The Yen and Swiss Franc were stronger against the dollar as investors sought safe havens after Chinese start-up DeepSeek’s new AI model hit U.S. tech stocks.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 09:55:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Natural Gas Falls on Shifting Weather Forecasts",
+        "url": "https://www.wsj.com/articles/u-s-natural-gas-futures-fall-on-shifting-weather-forecasts-1ef3e457?mod=rss_markets_main",
+        "description": "U.S. natural gas futures fell after weekend updates took some of the chill out of early February weather forecasts.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 09:05:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Building-Products Distributor QXO Launches Hostile Bid for Beacon",
+        "url": "https://www.wsj.com/articles/building-products-distributor-qxo-launching-hostile-bid-for-beacon-de024410?mod=rss_markets_main",
+        "description": "QXO is taking its offer directly to shareholders after being rebuffed on several occasions.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 08:28:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Natural-Gas Firm Diversified Energy Strikes Deal for Permian Basin Player",
+        "url": "https://www.wsj.com/articles/natural-gas-firm-diversified-energy-nears-deal-for-permian-basin-player-4c1c5ff5?mod=rss_markets_main",
+        "description": "Maverick Natural Resources has operations in Texas and Oklahoma.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 06:57:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "What's New This Tax Season That Can Save You Money",
+        "url": "https://www.wsj.com/articles/tax-season-2024-irs-filing-dates-explained-628a8b37?mod=rss_markets_main",
+        "description": "There are some new wrinkles, especially for those who sell things online or bought an EV.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 05:30:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Chinese Investors With Few Options Turn to Dividends",
+        "url": "https://www.wsj.com/articles/chinese-investors-with-few-options-turn-to-dividends-ad31dcc4?mod=rss_markets_main",
+        "description": "Companies with good payouts are now the hottest bet in China markets.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 05:30:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "U.S. Treasury Yields Fall But Direction for Long-End Yields Still Seen Upward",
+        "url": "https://www.wsj.com/articles/jgbs-consolidate-supported-by-u-s-treasurys-gains-7edccc7d?mod=rss_markets_main",
+        "description": "The 10-year U.S. Treasury yield fell and ING said the the long end of the Treasury curve will continue trading at higher yields even as Trump hasn’t delivered anything to shock markets so far.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 05:02:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Russia's Crude Exports Fairly Stable Despite U.S. Sanctions, Goldman Says",
+        "url": "https://www.wsj.com/articles/oil-futures-fall-after-trump-calls-for-tariffs-on-colombia-5b2a178c?mod=rss_markets_main",
+        "description": "Oil edged lower in early trade as Goldman Sachs said the latest round of U.S. sanctions against Russia haven’t had a significant impact on the country’s oil exports.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 04:46:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "The Extra Reward for Owning Stocks Over Bonds Has Disappeared",
+        "url": "https://www.wsj.com/articles/the-extra-reward-for-owning-stocks-over-bonds-has-disappeared-c3f9c223?mod=rss_markets_main",
+        "description": "There is little sign of crimped demand for equities among individual investors, who remain bullish after two years of blockbuster gains.",
+        "source": "WSJ",
+        "published": "Mon, 27 Jan 2025 01:05:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Heard on the Street's Stock-Picking Series",
+        "url": "https://www.wsj.com/articles/heard-on-the-streets-stock-picking-series-98f04640?mod=rss_markets_main",
+        "description": "Check out the stocks Heard on the Street writers favor in their eighth annual stock-picking contest.",
+        "source": "WSJ",
+        "published": "Sun, 26 Jan 2025 22:33:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "What Will It Take for Home Buyers to Start Asking for a Disaster Discount?",
+        "url": "https://www.wsj.com/articles/what-will-it-take-for-home-buyers-to-start-asking-for-a-disaster-discount-c662cb96?mod=rss_markets_main",
+        "description": "The real costs of owning a house in neighborhoods that are vulnerable to flooding and wildfires are becoming clearer.",
+        "source": "WSJ",
+        "published": "Sun, 26 Jan 2025 06:00:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Now Wanted in Silicon Valley: Ho-Hum Businesses With Thin Profit Margins",
+        "url": "https://www.wsj.com/articles/now-wanted-in-silicon-valley-ho-hum-businesses-with-thin-profit-margins-ab07de5f?mod=rss_markets_main",
+        "description": "Venture-capital firms are bringing AI and dealmaking to accounting, property management and other unglamorous fields.",
+        "source": "WSJ",
+        "published": "Sun, 26 Jan 2025 05:30:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "In China, a Cat-and-Mouse Game to Rein In Crypto",
+        "url": "https://www.wsj.com/articles/china-cryptocurrency-market-trading-restrictions-3e050cd9?mod=rss_markets_main",
+        "description": "Recent court cases reveal how middlemen are facilitating a booming trade, eluding a crackdown.",
+        "source": "WSJ",
+        "published": "Sun, 26 Jan 2025 00:01:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "One House, Three Owners: The Ballooning Cost of the American Dream",
+        "url": "https://www.wsj.com/articles/rising-house-mortgage-costs-north-carolina-home-468a46e5?mod=rss_markets_main",
+        "description": "The story of home affordability in the U.S. told from a single front porch.",
+        "source": "WSJ",
+        "published": "Sat, 25 Jan 2025 21:00:00 -0500",
+        "has_description": true
+      },
+      {
+        "title": "Trump Adds Fuel to Claims That Big Banks Discriminate Against Conservatives",
+        "url": "https://www.wsj.com/articles/trump-big-bank-conservative-bias-accusations-168abb27?mod=rss_markets_main",
+        "description": "The president has told Bank of America and JPMorgan Chase to stop cutting conservatives off from doing business.",
+        "source": "WSJ",
+        "published": "Sat, 25 Jan 2025 05:30:00 -0500",
+        "has_description": true
+      }
+    ],
+    "ft": [
+      {
+        "title": "The Russian billionaire with a secret stake in Tether",
+        "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1",
+        "description": "Little-known venture capitalist Vitaly Bezrodnykh was an early investor in the private crypto giant",
+        "source": "Financial Times",
+        "published": "Sat, 28 Nov 2026 17:00:05 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Back when Big Tech was good",
+        "url": "https://www.ft.com/content/3abe586a-1fc0-4f8d-8509-a29928c5b8da",
+        "description": "Adriano Olivetti saw a ‘technological republic’ as a means of social emancipation — not a tool to mine and monetise data",
+        "source": "Financial Times",
+        "published": "Sun, 29 Nov 2026 05:00:11 GMT",
+        "has_description": true
+      },
+      {
+        "title": "China’s green energy trading revolution",
+        "url": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1",
+        "description": "Beijing is building a national market to trade solar and wind power in real time and cut coal consumption",
+        "source": "Financial Times",
+        "published": "Sun, 29 Nov 2026 01:16:40 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Google DeepMind chief says recent leap in AI capabilities is from self-improvement",
+        "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1",
+        "description": "Kavukcuoglu  tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
+        "source": "Financial Times",
+        "published": "Sun, 29 Nov 2026 05:00:11 GMT",
+        "has_description": true
+      },
+      {
+        "title": "AI disruption prompts US law firms to delay private equity deals",
+        "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958?syn-25a6b1a6=1",
+        "description": "Investors seek assurance that firms will adapt to the technology with new billing practices",
+        "source": "Financial Times",
+        "published": "Sun, 29 Nov 2026 05:01:08 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Russian attacks on Ukraine’s steel plants prompt fears of ‘zombie cities’",
+        "url": "https://www.ft.com/content/f58be509-0b9a-48b2-abc3-afe88b876c6a",
+        "description": "Bombings halt production in Ukraine for first time in the country’s post-Soviet history",
+        "source": "Financial Times",
+        "published": "Sun, 29 Nov 2026 05:00:11 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Spain’s far right edges towards power as voters go to the polls",
+        "url": "https://www.ft.com/content/f795cbde-b564-4956-a537-cbef747bd0e8?syn-25a6b1a6=1",
+        "description": "Vox party likely to emerge as the junior partner in a People’s Party-led government",
+        "source": "Financial Times",
+        "published": "Sun, 29 Nov 2026 05:00:18 GMT",
+        "has_description": true
+      },
+      {
+        "title": "Netanyahu offers Eisenkot first turn as prime minister in grand coalition bid",
+        "url": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1",
+        "description": "Israeli premier presents rival with a potential compromise as he attempts to cling to power after inconclusive election results",
+        "source": "Financial Times",
+        "published": "Sat, 28 Nov 2026 21:17:06 GMT",
+        "has_description": true
+      }
+    ]
+  },
+  "earnings": [],
+  "futures": [
+    {
+      "name": "S&P 500 期貨",
+      "symbol": "ES",
+      "price": 7308.25,
+      "change": 112.5,
+      "change_pct": 1.56,
+      "prev_close": 7195.75
+    },
+    {
+      "name": "納斯達克期貨",
+      "symbol": "NQ",
+      "price": 26765.0,
+      "change": 664.75,
+      "change_pct": 2.55,
+      "prev_close": 26100.25
+    },
+    {
+      "name": "道瓊期貨",
+      "symbol": "YM",
+      "price": 50821.0,
+      "change": 593.0,
+      "change_pct": 1.18,
+      "prev_close": 50228.0
+    }
+  ]
+}
