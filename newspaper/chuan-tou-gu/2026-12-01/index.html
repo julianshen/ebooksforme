@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>川投顧日報 - 2026年12月01日</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #252540;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f0d878;
+            --accent-red: #ff4444;
+            --accent-green: #00c853;
+            --border: #2a2a3a;
+            --border-hover: #3a3a50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* 封面 */
+        .cover {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 50%, #1a0a0a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('images/cover-2.png') center/cover;
+            opacity: 0.4;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .cover .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .cover .date {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .cover .tagline {
+            margin-top: 1.5rem;
+            padding: 0.5rem 2rem;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            color: var(--accent-gold-light);
+            font-size: 0.95rem;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 區塊標題 */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-title .icon {
+            font-size: 1.8rem;
+        }
+
+        /* 大盤指數卡片 */
+        .indices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .index-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .index-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .index-card .name {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .index-card .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .index-card .change {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .positive { color: var(--accent-green); }
+        .negative { color: var(--accent-red); }
+
+        /* 期貨區塊 */
+        .futures-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .future-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* 板塊表格 */
+        .sector-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sector-table th {
+            text-align: left;
+            padding: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .sector-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sector-table tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
+        /* 熱門股票 */
+        .stocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .stock-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .stock-card:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .stock-info .symbol {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .stock-info .name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stock-price {
+            text-align: right;
+        }
+
+        .stock-price .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* 新聞 */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .news-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.3s;
+        }
+
+        .news-item:hover {
+            border-color: var(--border-hover);
+        }
+
+        .news-item .source {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-item .title-zh {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .news-item .title-zh a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .news-item .title-zh a:hover {
+            color: var(--accent-gold);
+        }
+
+        .news-item .summary-zh {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .news-item .title-en {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* 財報 */
+        .earnings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .earnings-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .earnings-item .symbol {
+            font-weight: 700;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        .earnings-item .name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0.25rem 0;
+        }
+
+        .earnings-item .eps {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .earnings-item .reported {
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            margin-top: 0.25rem;
+        }
+
+        /* 川普分析區塊 */
+        .trump-analysis {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(139, 69, 19, 0.1));
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .trump-analysis h2 {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trump-analysis .content {
+            line-height: 1.8;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .trump-analysis .content p {
+            margin-bottom: 1rem;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer .disclaimer {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* 響應式 */
+        @media (max-width: 768px) {
+            .cover h1 { font-size: 2.5rem; }
+            .container { padding: 1rem; }
+            .indices-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <div class="cover">
+        <div class="cover-content">
+            <h1>🦅 川投顧日報</h1>
+            <div class="subtitle">TRUMP FINANCIAL ADVISORY</div>
+            <div class="date">2026年12月01日 星期二</div>
+            <div class="tagline">"讓美國再次偉大，讓你的投資組合也偉大！"</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 川普分析 -->
+        <div class="trump-analysis">
+            <h2>🎯 川投顧每日金句</h2>
+            <div class="content">
+                <p>今日市場波動較大，投資人應保持冷靜，關注基本面良好的優質股票。記住：低買高賣是永恆的真理。</p>
+            </div>
+        </div>
+
+        <!-- 期貨 -->
+        <section class="section">
+<h2 class="section-title"><span class="icon">📉</span> 美股期貨</h2>
+<div class="futures-bar">
+<div class="future-pill positive">S&P 500 期貨: 7375.5 (+0.33%)</div>
+<div class="future-pill positive">納斯達克期貨: 27246.75 (+0.54%)</div>
+<div class="future-pill positive">道瓊期貨: 50936.0 (+0.17%)</div>
+</div>
+</section>
+
+
+        <!-- 大盤指數 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">📊</span> 美股大盤</h2>
+            <div class="indices-grid">
+
+                <div class="index-card">
+                    <div class="name">S&P 500 (SPX)</div>
+                    <div class="price">7344.73</div>
+                    <div class="change positive">🟢 +47.24 (+0.65%)</div>
+                </div>
+
+                <div class="index-card">
+                    <div class="name">道瓊工業 (DJI)</div>
+                    <div class="price">50823.73</div>
+                    <div class="change positive">🟢 +48.79 (+0.10%)</div>
+                </div>
+
+                <div class="index-card">
+                    <div class="name">納斯達克 (IXIC)</div>
+                    <div class="price">24479.21</div>
+                    <div class="change positive">📈 +349.71 (+1.45%)</div>
+                </div>
+
+                <div class="index-card">
+                    <div class="name">VIX 恐慌指數 (VIX)</div>
+                    <div class="price">21.96</div>
+                    <div class="change negative">💥 -1.85 (-7.77%)</div>
+                </div>
+
+                <div class="index-card">
+                    <div class="name">10年期公債殖利率 (TNX)</div>
+                    <div class="price">4.92</div>
+                    <div class="change negative">🔴 -0.01 (-0.26%)</div>
+                </div>
+
+                <div class="index-card">
+                    <div class="name">羅素2000 (RUT)</div>
+                    <div class="price">2751.26</div>
+                    <div class="change positive">🟢 +0.96 (+0.03%)</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 板塊表現 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">🏭</span> 板塊表現</h2>
+            <table class="sector-table">
+                <thead>
+                    <tr>
+                        <th>排名</th>
+                        <th>板塊</th>
+                        <th>漲跌幅</th>
+                        <th>價格</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>科技 (XLK)</td>
+                        <td class="positive">+1.06%</td>
+                        <td>$161.85</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>能源 (XLE)</td>
+                        <td class="positive">+0.89%</td>
+                        <td>$62.22</td>
+                    </tr>
+
+                    <tr>
+                        <td>3</td>
+                        <td>工業 (XLI)</td>
+                        <td class="positive">+0.84%</td>
+                        <td>$166.95</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>非必需消費 (XLY)</td>
+                        <td class="positive">+0.27%</td>
+                        <td>$120.29</td>
+                    </tr>
+
+                    <tr>
+                        <td>5</td>
+                        <td>公用事業 (XLU)</td>
+                        <td class="negative">-0.39%</td>
+                        <td>$43.56</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>醫療保健 (XLV)</td>
+                        <td class="negative">-0.49%</td>
+                        <td>$183.30</td>
+                    </tr>
+
+                    <tr>
+                        <td>7</td>
+                        <td>金融 (XLF)</td>
+                        <td class="negative">-0.51%</td>
+                        <td>$56.87</td>
+                    </tr>
+
+                    <tr>
+                        <td>8</td>
+                        <td>原物料 (XLB)</td>
+                        <td class="negative">-0.59%</td>
+                        <td>$51.84</td>
+                    </tr>
+
+                    <tr>
+                        <td>9</td>
+                        <td>房地產 (XLRE)</td>
+                        <td class="negative">-1.02%</td>
+                        <td>$43.69</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>必需消費 (XLP)</td>
+                        <td class="negative">-1.59%</td>
+                        <td>$91.21</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 熱門股票 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">🔥</span> 熱門股票</h2>
+            <div class="stocks-grid">
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">GOOGL</div>
+                        <div class="name">Alphabet</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$295.16</div>
+                        <div class="change positive">+7.35%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">MU</div>
+                        <div class="name">Micron</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$690.46</div>
+                        <div class="change positive">+6.73%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">AVGO</div>
+                        <div class="name">Broadcom</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$324.30</div>
+                        <div class="change positive">+3.83%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">DJT</div>
+                        <div class="name">Trump Media & Technology</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$4.10</div>
+                        <div class="change positive">+3.54%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">TSLA</div>
+                        <div class="name">Tesla</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$413.73</div>
+                        <div class="change positive">+3.43%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">PLTR</div>
+                        <div class="name">Palantir</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$168.39</div>
+                        <div class="change negative">-2.20%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">AMZN</div>
+                        <div class="name">Amazon</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$258.74</div>
+                        <div class="change positive">+1.82%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">NVDA</div>
+                        <div class="name">NVIDIA</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$152.55</div>
+                        <div class="change positive">+1.37%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">AAPL</div>
+                        <div class="name">Apple</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$354.00</div>
+                        <div class="change negative">-1.27%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">MSFT</div>
+                        <div class="name">Microsoft</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$487.20</div>
+                        <div class="change negative">-1.15%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">AMD</div>
+                        <div class="name">AMD</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$427.78</div>
+                        <div class="change positive">+0.76%</div>
+                    </div>
+                </div>
+
+                <div class="stock-card">
+                    <div class="stock-info">
+                        <div class="symbol">META</div>
+                        <div class="name">Meta Platforms</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$633.47</div>
+                        <div class="change positive">+0.72%</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 財經新聞 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">📰</span> 財經新聞</h2>
+            <div class="news-list">
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html" target="_blank">Democrats slam House intelligence panel leadership's exclusion from Huang interview</a></div>
+                    <div class="summary-zh">Nvidia CEO Jensen Huang and company general counsel Tim Teter are due for transcribed interviews before House panels this week.</div>
+                    <div class="title-en">Democrats slam House intelligence panel leadership's exclusion from Huang interview</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html" target="_blank">China tightens grip on outbound investment as firms grow more cautious of going abroad</a></div>
+                    <div class="summary-zh">China has begun enforcing tougher outbound investment rules, giving Beijing broader oversight of the capital, technology and talent leaving the country.</div>
+                    <div class="title-en">China tightens grip on outbound investment as firms grow more cautious of going abroad</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-new-compliance-chief.html" target="_blank">Nvidia names new compliance chief role reporting to Jensen Huang</a></div>
+                    <div class="summary-zh">Nvidia said its new chief compliance officer will report directly to CEO Jensen Huang as the chipmaker strengthens oversight of export control.</div>
+                    <div class="title-en">Nvidia names new compliance chief role reporting to Jensen Huang</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html" target="_blank">U.S. warns new Chinese rules pose 'heightened risks' for businesses</a></div>
+                    <div class="summary-zh">The warning came a day before scheduled testimony from Nvidia CEO Jensen Huang, whose recent turmoil has raised concerns about U.S. AI chip diversion to China.</div>
+                    <div class="title-en">U.S. warns new Chinese rules pose 'heightened risks' for businesses</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html" target="_blank">China restricts exports of humanoid robots — and underlying tech</a></div>
+                    <div class="summary-zh">The export controls focus on the most powerful robots, and are China's latest measures aimed at restricting the country's tech from going overseas.</div>
+                    <div class="title-en">China restricts exports of humanoid robots — and underlying tech</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html" target="_blank">Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs</a></div>
+                    <div class="summary-zh">Anthropic CEO Dario Amodei published an essay outlining five principles that could serve as a basis for potential AI legislation.</div>
+                    <div class="title-en">Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html" target="_blank">Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties</a></div>
+                    <div class="summary-zh">"We're looking seriously at a challenge" of Trump's new tariff plans, Liberty Justice Center Chairman and CEO Sara Albrecht told CNBC.</div>
+                    <div class="title-en">Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/11/30/jim-cramer-anthropic-stock-rebound-ai-market.html" target="_blank">Jim Cramer says Anthropic's stock rebound 'changes everything' for the market</a></div>
+                    <div class="summary-zh">The rebound in Anthropic shares changes everything for the AI trade, CNBC's Jim Cramer said Monday.</div>
+                    <div class="title-en">Jim Cramer says Anthropic's stock rebound 'changes everything' for the market</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/11/30/trump-hemp-ban-lobbying.html" target="_blank">Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry</a></div>
+                    <div class="summary-zh">A $38.7 billion hemp industry faces extinction as marijuana and alcohol giants battle hemp businesses for influence in Trump's Washington.</div>
+                    <div class="title-en">Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry</div>
+                </div>
+
+                <div class="news-item">
+                    <span class="source">CNBC</span>
+                    <div class="title-zh"><a href="https://www.cnbc.com/2026/11/30/bill-ackman-sees-a-bull-run-to-end-2026.html" target="_blank">Bill Ackman sees a ‘bull run’ to end 2026</a></div>
+                    <div class="summary-zh">Here's why Pershing Square's Bill Ackman sees a strong finish to end the year</div>
+                    <div class="title-en">Bill Ackman sees a ‘bull run’ to end 2026</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 今日財報 -->
+        <section class="section">
+            <h2 class="section-title"><span class="icon">📈</span> 今日財報焦點</h2>
+            <div class="earnings-grid">
+
+                <div class="earnings-item">
+                    <div class="symbol">MRVL</div>
+                    <div class="name">Marvell Technology, Inc.</div>
+                    <div class="eps">EPS 預估: 1.1</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">OKTA</div>
+                    <div class="name">Okta, Inc.</div>
+                    <div class="eps">EPS 預估: 0.93</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">NTAP</div>
+                    <div class="name">NetApp, Inc.</div>
+                    <div class="eps">EPS 預估: 2.61</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">CPRT</div>
+                    <div class="name">Copart, Inc.</div>
+                    <div class="eps">EPS 預估: 0.39</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">MDB</div>
+                    <div class="name">MongoDB, Inc.</div>
+                    <div class="eps">EPS 預估: 1.61</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">TCOM</div>
+                    <div class="name">Trip.com Group Limited</div>
+                    <div class="eps">EPS 預估: 8.22</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">CRDO</div>
+                    <div class="name">Credo Technology Group Holding Ltd</div>
+                    <div class="eps">EPS 預估: 1.28</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">HQY</div>
+                    <div class="name">HealthEquity, Inc.</div>
+                    <div class="eps">EPS 預估: 1.15</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">GTLB</div>
+                    <div class="name">GitLab Inc.</div>
+                    <div class="eps">EPS 預估: 0.2</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">NIO</div>
+                    <div class="name">NIO Inc.</div>
+                    <div class="eps">EPS 預估: -0.03</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">BOX</div>
+                    <div class="name">Box, Inc.</div>
+                    <div class="eps">EPS 預估: 0.39</div>
+                    
+                </div>
+
+                <div class="earnings-item">
+                    <div class="symbol">NCNO</div>
+                    <div class="name">nCino, Inc.</div>
+                    <div class="eps">EPS 預估: 0.33</div>
+                    
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>川投顧日報 | 自動生成於 2026-12-01 11:00</p>
+        <p class="disclaimer">⚠️ 本報僅供參考，不構成投資建議。投資有風險，決策需謹慎。</p>
+    </footer>
+</body>
+</html>
