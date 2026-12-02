@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日職每日報 - 2026年12月02日</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --paper: #1e293b;
+            --ink: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --gold: #fbbf24;
+            --central: #60a5fa;
+            --pacific: #f87171;
+            --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        .newspaper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--paper);
+            box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+            min-height: 100vh;
+        }
+        .cover-banner {
+            width: 100%;
+            border-radius: 0 0 16px 16px;
+            overflow: hidden;
+            margin-bottom: 0;
+            box-shadow: 0 0 40px rgba(56,189,248,0.15);
+        }
+        .cover-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .masthead {
+            background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+        }
+        .tagline {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-shadow: 3px 3px 0 rgba(56,189,248,0.3);
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: var(--muted);
+            letter-spacing: 0.15em;
+        }
+        .issue-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .content { padding: 2rem; }
+        .section { margin-bottom: 2.5rem; }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        .section-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            flex: 1;
+            color: var(--ink);
+        }
+        .auto-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #0f172a;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 900;
+        }
+        .news-card {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--accent);
+            margin-bottom: 1rem;
+        }
+        .focus-news {
+            border-left-color: var(--gold);
+        }
+        .focus-news .card-title a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .focus-news .card-title a:hover {
+            color: #f59e0b;
+            text-decoration: underline;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        .tag-game { background: rgba(56,189,248,0.15); color: var(--accent); }
+        .tag-news { background: rgba(251,191,36,0.15); color: var(--gold); }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+        .card-body { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.75rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .news-date { font-size: 0.8rem; color: var(--muted); }
+        .read-more {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .read-more:hover { text-decoration: underline; }
+        /* ── 賽程卡片 ── */
+        .game-card {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+        .game-teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .team-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            flex: 1;
+        }
+        .team-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .team-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--ink);
+        }
+        .score-display {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            min-width: 4rem;
+            text-align: center;
+            font-family: 'Noto Serif TC', serif;
+        }
+        .game-meta {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .game-extra {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+        .pitcher-info, .attendance-info, .duration-info {
+            background: rgba(56,189,248,0.1);
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+        }
+        .game-status {
+            display: inline-block;
+            background: rgba(251,191,36,0.15);
+            color: var(--gold);
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .game-time {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        /* ── 戰績表 ── */
+        .league-subtitle {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 1rem 0 0.5rem;
+            color: var(--ink);
+        }
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            background: #0f172a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .standings-table th {
+            background: #1e293b;
+            padding: 0.5rem 0.4rem;
+            text-align: center;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+            color: var(--muted);
+        }
+        .standings-table td {
+            padding: 0.4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            color: var(--ink);
+        }
+        .standings-table .team-cell {
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .standings-logo {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            vertical-align: middle;
+        }
+        .rank-cell {
+            font-weight: 700;
+            color: var(--muted);
+        }
+        /* ── 交流戰 ── */
+        .interleague-card {
+            background: linear-gradient(135deg, #1e3a5f 0%, #3d1e1e 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .interleague-header {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .interleague-score {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .central-score { color: var(--central); }
+        .pacific-score { color: var(--pacific); }
+        .vs-divider { color: var(--muted); font-size: 1rem; }
+        .interleague-leader {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        /* ── 排行榜 ── */
+        .leader-group {
+            display: inline-block;
+            width: 48%;
+            vertical-align: top;
+            margin-bottom: 0.5rem;
+        }
+        .leader-group:nth-child(odd) {
+            margin-right: 2%;
+        }
+        .leader-subtitle {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0.75rem 0 0.3rem;
+        }
+        .leaders-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            background: #0f172a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .leaders-table th {
+            background: #1e293b;
+            padding: 0.3rem 0.3rem;
+            text-align: center;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+            color: var(--muted);
+        }
+        .leaders-table td {
+            padding: 0.3rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            color: var(--ink);
+        }
+        .leaders-table .team-cell {
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+        }
+        .leaders-logo {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            vertical-align: middle;
+        }
+        .player-cell {
+            text-align: left !important;
+            font-weight: 700;
+        }
+        .value-cell {
+            font-weight: 900;
+            color: var(--accent);
+        }
+        /* ── 球隊新聞 ── */
+        .news-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .team-news-block {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+        .team-news-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .news-team-logo {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+        .team-news-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+        .team-news-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .news-item {
+            font-size: 0.85rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.5;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-link {
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .news-link:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        .news-title {
+            color: var(--ink);
+        }
+        .news-source {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.15rem;
+        }
+        .footer {
+            background: #020617;
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid var(--accent);
+        }
+        .footer p { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 900;
+        }
+        .back-link:hover { background: #7dd3fc; }
+        @media (max-width: 600px) {
+            .title { font-size: 2rem; }
+            .content { padding: 1rem; }
+            .issue-info { flex-direction: column; gap: 0.5rem; }
+            .game-teams { flex-wrap: wrap; }
+            .leader-group { width: 100%; }
+            .interleague-score { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="newspaper">
+        <div class="cover-banner"><img src="images/cover-4.png" alt="日職每日報封面"></div>
+        <header class="masthead">
+            <div class="tagline">Nippon Professional Baseball Daily</div>
+            <h1 class="title">日職每日報</h1>
+            <p class="subtitle">日本職棒每日新聞 · 中文摘要 · 自動生成</p>
+            <div class="issue-info">
+                <span>📅 2026年12月02日 星期三</span>
+                <span>🤖 自動生成版</span>
+                <span>⚾ 日本職棒</span>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📰 焦點新聞</h2>
+                    <span class="auto-badge">LLM翻譯</span>
+                </div>
+                
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261202_01.html" target="_blank" rel="noopener noreferrer">次年度の契約保留選手名簿の公示</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261202_01.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261130_01.html" target="_blank" rel="noopener noreferrer">日本野球協議会「第2回 全日本野球サミット」を開催</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261130_01.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261127_03.html" target="_blank" rel="noopener noreferrer">【球跡巡り・第104回】1940年の満州リーグ戦（前編） 大連満倶、奉天満鐵</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261127_03.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261127_02.html" target="_blank" rel="noopener noreferrer">2027年度 野球規則改正について</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261127_02.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261127_01.html" target="_blank" rel="noopener noreferrer">パーソル パシフィック・リーグ試合日程変更（開催球場決定）のお知らせ</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261127_01.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261126_01.html" target="_blank" rel="noopener noreferrer">11月22日（日）「キッズパートナーリーダー養成講習会」を開催</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261126_01.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261125_02.html" target="_blank" rel="noopener noreferrer">「NPB AWARDS 2026 supported by リポビタンＤ」が開催。三冠王の阪神・佐藤輝明が2年連続、ソフトバンク・栗原陵矢が初のMVP、巨人・竹丸和幸、ソフトバンク・前田悠伍が新人王</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261125_02.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            <div class="news-card focus-news">
+                <span class="card-tag tag-news">NPB官方</span>
+                <h3 class="card-title"><a href="https://npb.jp/news/detail/20261125_01.html" target="_blank" rel="noopener noreferrer">2026年度MVP・新人王・ベストナイン 受賞選手発表</a></h3>
+                <p class="card-body"></p>
+                <div class="news-meta">
+                    <span class="news-date"></span>
+                    <a href="https://npb.jp/news/detail/20261125_01.html" target="_blank" rel="noopener noreferrer" class="read-more">閱讀原文 →</a>
+                </div>
+            </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📋 昨日戰報 (12月01日)</h2>
+                </div>
+                <div class="news-card"><span class="card-tag tag-game">昨日戰報</span><p class="card-body">昨日無比賽資料。</p></div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📅 今日賽程 (2026年12月02日)</h2>
+                </div>
+                <div class="news-card"><span class="card-tag tag-game">今日賽程</span><p class="card-body">今日無安排比賽。</p></div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">🔮 明日預告 (12月03日)</h2>
+                </div>
+                <div class="news-card"><span class="card-tag tag-game">明日預告</span><p class="card-body">明日無安排比賽。</p></div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📊 聯盟戰績</h2>
+                </div>
+                
+            <h3 class="league-subtitle" style="color:var(--central);">◇ 中央聯盟</h3>
+            <table class="standings-table">
+                <thead><tr><th>順位</th><th>球隊</th><th>試合</th><th>勝</th><th>敗</th><th>分</th><th>率</th><th>差</th></tr></thead>
+                <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="standings-logo"> 阪神虎</td>
+                    <td>143</td>
+                    <td>79</td>
+                    <td>62</td>
+                    <td>2</td>
+                    <td>.560</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_g_l.gif" alt="" class="standings-logo"> 讀賣巨人</td>
+                    <td>143</td>
+                    <td>76</td>
+                    <td>64</td>
+                    <td>3</td>
+                    <td>.543</td>
+                    <td>2.5</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_db_l.gif" alt="" class="standings-logo"> 橫濱DeNA灣星</td>
+                    <td>143</td>
+                    <td>71</td>
+                    <td>69</td>
+                    <td>3</td>
+                    <td>.507</td>
+                    <td>7.5</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_c_l.gif" alt="" class="standings-logo"> 廣島東洋鯉魚</td>
+                    <td>143</td>
+                    <td>61</td>
+                    <td>78</td>
+                    <td>4</td>
+                    <td>.439</td>
+                    <td>17.0</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_s_l.gif" alt="" class="standings-logo"> 東京養樂多燕子</td>
+                    <td>143</td>
+                    <td>61</td>
+                    <td>80</td>
+                    <td>2</td>
+                    <td>.433</td>
+                    <td>18.0</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">6</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_d_l.gif" alt="" class="standings-logo"> 中日龍</td>
+                    <td>143</td>
+                    <td>60</td>
+                    <td>81</td>
+                    <td>2</td>
+                    <td>.426</td>
+                    <td>19.0</td>
+                </tr></tbody>
+            </table>
+            <h3 class="league-subtitle" style="color:var(--pacific);">◇ 太平洋聯盟</h3>
+            <table class="standings-table">
+                <thead><tr><th>順位</th><th>球隊</th><th>試合</th><th>勝</th><th>敗</th><th>分</th><th>率</th><th>差</th></tr></thead>
+                <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="standings-logo"> 福岡軟銀鷹</td>
+                    <td>143</td>
+                    <td>91</td>
+                    <td>49</td>
+                    <td>3</td>
+                    <td>.650</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_l_l.gif" alt="" class="standings-logo"> 埼玉西武獅</td>
+                    <td>143</td>
+                    <td>79</td>
+                    <td>60</td>
+                    <td>4</td>
+                    <td>.568</td>
+                    <td>11.5</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_f_l.gif" alt="" class="standings-logo"> 北海道日本火腿鬥士</td>
+                    <td>143</td>
+                    <td>78</td>
+                    <td>62</td>
+                    <td>3</td>
+                    <td>.557</td>
+                    <td>13.0</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_b_l.gif" alt="" class="standings-logo"> 歐力士猛牛</td>
+                    <td>143</td>
+                    <td>65</td>
+                    <td>76</td>
+                    <td>2</td>
+                    <td>.461</td>
+                    <td>26.5</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_m_l.gif" alt="" class="standings-logo"> 千葉羅德海洋</td>
+                    <td>143</td>
+                    <td>63</td>
+                    <td>77</td>
+                    <td>3</td>
+                    <td>.450</td>
+                    <td>28.0</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">6</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_e_l.gif" alt="" class="standings-logo"> 東北樂天金鷲</td>
+                    <td>143</td>
+                    <td>58</td>
+                    <td>84</td>
+                    <td>1</td>
+                    <td>.408</td>
+                    <td>34.0</td>
+                </tr></tbody>
+            </table>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">⚔️ 交流戰</h2>
+                </div>
+                
+        <div class="interleague-card">
+            <div class="interleague-header">⚔️ 交流戰戰績</div>
+            <div class="interleague-score">
+                <span class="central-score">中央聯盟 39 勝</span>
+                <span class="vs-divider">vs</span>
+                <span class="pacific-score">太平洋聯盟 65 勝</span>
+            </div>
+            <div class="interleague-leader">太平洋聯盟領先（65 - 39）</div>
+        </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">🏆 個人排行榜</h2>
+                </div>
+                
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--central);">中央聯盟 打擊率</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">佐藤　輝明</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">.306</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">増田　珠</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_s_l.gif" alt="" class="leaders-logo"> 東京養樂多燕子</td>
+                    <td class="value-cell">.293</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">森下　翔太</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">.292</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="player-cell">中野　拓夢</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">.287</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">大山　悠輔</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">.285</td>
+                </tr></tbody>
+                </table>
+            </div>
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--pacific);">太平洋聯盟 打擊率</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">レイエス</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_f_l.gif" alt="" class="leaders-logo"> 北海道日本火腿鬥士</td>
+                    <td class="value-cell">.313</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">近藤　健介</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">.309</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">柳田　悠岐</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">.302</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="player-cell">牧原　大成</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">.300</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">西川　史礁</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_m_l.gif" alt="" class="leaders-logo"> 千葉羅德海洋</td>
+                    <td class="value-cell">.290</td>
+                </tr></tbody>
+                </table>
+            </div>
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--central);">中央聯盟 全壘打</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">佐藤　輝明</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">39</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">増田　珠</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_s_l.gif" alt="" class="leaders-logo"> 東京養樂多燕子</td>
+                    <td class="value-cell">9</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">森下　翔太</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">35</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">大山　悠輔</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">20</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">6</td>
+                    <td class="player-cell">牧　秀悟</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_db_l.gif" alt="" class="leaders-logo"> 橫濱DeNA灣星</td>
+                    <td class="value-cell">30</td>
+                </tr></tbody>
+                </table>
+            </div>
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--pacific);">太平洋聯盟 全壘打</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">レイエス</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_f_l.gif" alt="" class="leaders-logo"> 北海道日本火腿鬥士</td>
+                    <td class="value-cell">32</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">近藤　健介</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">32</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">柳田　悠岐</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">19</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="player-cell">牧原　大成</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">5</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">西川　史礁</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_m_l.gif" alt="" class="leaders-logo"> 千葉羅德海洋</td>
+                    <td class="value-cell">8</td>
+                </tr></tbody>
+                </table>
+            </div>
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--central);">中央聯盟 防禦率</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">村上　頌樹</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">1.85</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">髙橋　遥人</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">1.87</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">井上　温大</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_g_l.gif" alt="" class="leaders-logo"> 讀賣巨人</td>
+                    <td class="value-cell">2.02</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="player-cell">山野　太一</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_s_l.gif" alt="" class="leaders-logo"> 東京養樂多燕子</td>
+                    <td class="value-cell">2.33</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">柳　裕也</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_d_l.gif" alt="" class="leaders-logo"> 中日龍</td>
+                    <td class="value-cell">2.34</td>
+                </tr></tbody>
+                </table>
+            </div>
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--pacific);">太平洋聯盟 防禦率</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">平良　海馬</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_l_l.gif" alt="" class="leaders-logo"> 埼玉西武獅</td>
+                    <td class="value-cell">1.36</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">隅田　知一郎</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_l_l.gif" alt="" class="leaders-logo"> 埼玉西武獅</td>
+                    <td class="value-cell">2.27</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">北山　亘基</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_f_l.gif" alt="" class="leaders-logo"> 北海道日本火腿鬥士</td>
+                    <td class="value-cell">2.56</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="player-cell">大津　亮介</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">2.68</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">エスピノーザ</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_b_l.gif" alt="" class="leaders-logo"> 歐力士猛牛</td>
+                    <td class="value-cell">2.71</td>
+                </tr></tbody>
+                </table>
+            </div>
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--central);">中央聯盟 勝投</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">村上　頌樹</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">10</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">髙橋　遥人</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="" class="leaders-logo"> 阪神虎</td>
+                    <td class="value-cell">16</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">井上　温大</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_g_l.gif" alt="" class="leaders-logo"> 讀賣巨人</td>
+                    <td class="value-cell">10</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="player-cell">山野　太一</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_s_l.gif" alt="" class="leaders-logo"> 東京養樂多燕子</td>
+                    <td class="value-cell">12</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">柳　裕也</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_d_l.gif" alt="" class="leaders-logo"> 中日龍</td>
+                    <td class="value-cell">7</td>
+                </tr></tbody>
+                </table>
+            </div>
+            <div class="leader-group">
+                <h4 class="leader-subtitle" style="color:var(--pacific);">太平洋聯盟 勝投</h4>
+                <table class="leaders-table">
+                    <thead><tr><th>#</th><th>選手</th><th>球隊</th><th>成績</th></tr></thead>
+                    <tbody>
+                <tr>
+                    <td class="rank-cell">1</td>
+                    <td class="player-cell">平良　海馬</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_l_l.gif" alt="" class="leaders-logo"> 埼玉西武獅</td>
+                    <td class="value-cell">12</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">2</td>
+                    <td class="player-cell">隅田　知一郎</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_l_l.gif" alt="" class="leaders-logo"> 埼玉西武獅</td>
+                    <td class="value-cell">10</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">3</td>
+                    <td class="player-cell">北山　亘基</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_f_l.gif" alt="" class="leaders-logo"> 北海道日本火腿鬥士</td>
+                    <td class="value-cell">13</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">4</td>
+                    <td class="player-cell">大津　亮介</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="" class="leaders-logo"> 福岡軟銀鷹</td>
+                    <td class="value-cell">12</td>
+                </tr>
+                <tr>
+                    <td class="rank-cell">5</td>
+                    <td class="player-cell">エスピノーザ</td>
+                    <td class="team-cell"><img src="https://p.npb.jp/img/common/logo/2026/logo_b_l.gif" alt="" class="leaders-logo"> 歐力士猛牛</td>
+                    <td class="value-cell">13</td>
+                </tr></tbody>
+                </table>
+            </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📰 球隊新聞摘要</h2>
+                </div>
+                
+                <h3 class="league-subtitle" style="color:var(--central);">◇ 中央聯盟</h3>
+                <div class="news-grid">
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_g_l.gif" alt="讀賣巨人" class="news-team-logo">
+                            <span class="team-news-name">讀賣巨人</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE54akZsajBNaWlmbzh0Mm1iOTFoWWE5XzFCcG9yRFRtU3JrUUVCRkw0NVljSHl0ajV1cHBmazUtYlBUTXloZWNuT09iQWhEei1iTExhXw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">チームによっては主力級！？ 巨人、2026年の現役ドラフト注目選手6人 - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE56dmkyQThYcHlNMDBOSnB0Z1Z0dVlWa0hFUnM0d0JRREt2Vk9XaDIxRW5MbnVFRHNnQ05RcTJTMGtqSzNXX2ZORGNnY1RTU2NpQ2RlbA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">メジャーから復帰し5勝…巨人の“元中日ドラ1左腕”が契約更改 今季防御率2.31「人間として成長できた」 - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE1WUGpZa18yQ04xN3JUeTU5a1lSVklmMHBZcDFfaU9qaU1SeU01UVRVdzU4Q3JmNHo5eUotcDFQbVRkVHI4MmkxQVJQSzBLbk5BMXB3Vg?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">巨人、“初の2桁勝利”の25歳左腕が契約更改 チーム唯一の規定投球回到達「何年も続けることが大事」 - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_t_l.gif" alt="阪神虎" class="news-team-logo">
+                            <span class="team-news-name">阪神虎</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1BT1h4WnlUbmdaaFA3bHRlMzVHUUhlbnFsZ1lReU9XQ2lpN2dxby1XT19XbkNjRXBQckRyUklvZFo4MkFJVlV2a1BISHZJbW1QdlVlSEdrd0Jqbm1hRFMyTGRBeDEtMkVvMGc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">阪神・中川が自由契約に ６月以降実戦から遠ざかる ＮＰＢが来季の契約保留選手名簿を公示 - デイリースポーツ</a><span class="news-source">— デイリースポーツ</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1HZTBydmJLRHNIVDE3cUQweHk0b3FvNlJSX2Vta29IZlRZd2dVUTQzNTNPR0RUSHQycXlfQlBrb25HMUhEUnBEdzgwU0Qzd0hEZnhRVC01cndNcGdXLVE?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">阪神タイガース 2026年ドラフト仮契約選手一覧 - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE1IcE1nVjRMNW9EenYxd3Y5RW5CM0Jwa3ZUUDIyZFBpaC1RVENITngzVTFVRmlSU3NVaGlHLW9fRDkxbUtxdlY4Q09MRW5ZQ3B4R2tqTjVQb1M?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">22歳が突如の自由契約…「球団の理由」は“不明” 広がる不安「何があったの」 - Full-Count</a><span class="news-source">— Full-Count</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_c_l.gif" alt="廣島東洋鯉魚" class="news-team-logo">
+                            <span class="team-news-name">廣島東洋鯉魚</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE15UzZidHhqZDdtMmh0N1hyMkRNM1dISUs5ZldnX1dKTWI5THdMTHN1Nl81TjJCNi1BNEdzaUY1bnA2dEtlR3BxaUpjVnNkeTJN?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">栗林 良吏 投手が契約更改 - 広島東洋カープ公式サイト</a><span class="news-source">— 廣島東洋鯉魚官網</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9oODU5NHFibDFWeERlMGRkTFBjVlNnaWxGdlJZNnYwelF4c291c0VCem9ueF9teWtrTHJ0aERfQnlfN2QwRHBLcTcwTWZLNVpNVFZTVjZ6d0tFVlJqcFoxVUZVOV9fX2t6ZEJVa2VWYmdmNkFuVkphbHpJek9fLXM?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">“超逸材”がまさか…広島、期待外れのドラ1戦士（5）通算防御率5.04…ブレイクの兆しも続かず（ベースボールチャンネル） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE84VUhUVTF0Uzdvajl1cTB1SFdnY2FDdWowQlYzVmttVHBNZ2QydnlIbG92cnEwRkV2N3Eyc0pfX3dJSUhqaHdSN1dENzhlOXQ5Vy1ORVVTblMyX1E?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">小園海斗が告白「広島からは離れる」 戦力外から2か月…綴った感謝「最高のチーム」 - full-count.jp</a><span class="news-source">— full-count.jp</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_db_l.gif" alt="橫濱DeNA灣星" class="news-team-logo">
+                            <span class="team-news-name">橫濱DeNA灣星</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1MdXV3bHh5NDhVOGJoVjZQanVUWUEwcEgxOVZRS0NHWmdKSkxsOEtBVl9ScmNiRWluV25qN2U1LTU0c3lzS1Iwam5MTzZJenlxdDVnWV9Fbk8zRzBDTXVrSEpnaWgyU1JzeVhIbzZlYWNRQ1BOU1pyOV9PQ3Y0ZFU?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">ベイ契約更改 石田裕は背番号１８に 三森２００万円増 浜地１８００万円増（tvkニュース（テレビ神奈川）） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBqYThkSThFNk5IVzByQTNSRmV6ZDlEblUyTnhoX2J0UUQ5dW1xVVBiNmNtbUFGS3A5OTU1LXVoWnNFSXVFQWk0Umc5SEdQVGl4cjlMUGw3bjdOVkRYMjJoaUh0ZFZidEJI?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">横浜ＤｅＮＡ初代監督・中畑清さんがトークショー 監督時代の秘話を披露 - カナロコ</a><span class="news-source">— カナロコ</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9kWFlhcl9NR2lSWGRaT1J1Wk1rVFFUcDhQVEc1bWNJblFxamZZQjBHb3p5UkVqakYzMHl0eUJ1VHBWM1Jmanl6ZzJHdURIVWItZXd3OWJuNTR2NlR2WDhnV2JISnZ0c3FCQXNvMm5qOHJnMC1Q0gF6QVVfeXFMT2o5Yk9XSjE1b1U2QzU0NEFGWW5IbDdMMFkyX19OaXBrM2FxU2VfQkhDUDloMTN4VkJpTURJbDZNd0lmVmt0dlRZNVFYNXR4MUcxTzk0TDNxd1FRalhwbUpMN1FWZkJBV2tDM0xtWVhXZWNmc1pwUWVvU0E?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">プロ野球・横浜DeNAベイスターズの牧秀悟選手、高校時代を過ごした長野・松本市で野球教室…中学生約60人余りにアドバイス「一人でも多く、野球が楽しいという子が増えるように…」 - ｄメニューニュース</a><span class="news-source">— d選單新聞</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_s_l.gif" alt="東京養樂多燕子" class="news-team-logo">
+                            <span class="team-news-name">東京養樂多燕子</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPbG9ZZVdVUUVrNUpyc1lYN3Z0RU1hdjhyTm50X2tEUDRnbEFTcl9NRHlLVGJ5LWdOSzZlUUt4WWtJUS0tQmZwT0ZKbGh2TmJNcmZuVHJTRGJGSzNEZU9ycjBqQ0N0YWNQUFQtNUJYS2N3cGNPMGpWaS11ZDZ6aFRmbU1qWDEwOGw2R0dKOTFGYTJPNFV1TGN2RA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">ヤクルト・高梨裕稔、36歳シーズンの目標に「規定投球回」「2桁勝利」掲げる「伸びしろに期待」 2年契約1年目終え現状維持更改 - サンスポ</a><span class="news-source">— 日刊體育</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBwcjctMlBsOElKNUs4WDZoYzNTMFFWbHl5ME96VjVKZjBLVWFTOThmYTE4MWY2VkRlWDBfNDJKcGFuQzhTa2dqeGs2bEdKckFTcHJuRVJDTmZuR0hPMXNjSA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">契約更改について - ヤクルトスワローズ</a><span class="news-source">— ヤクルトスワローズ</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBQcThIcUlBU0Zuci1sYXpQTFRNYmxtV1p3RDZJdEs4Q0U5WHh0MnMtNlA0ZjZud2FRRjJyeFc3czNncnpUS1g0NG1mU1NrSi1ESjhHZDhqOFZ6MjE4dENJamtScTVQMkJpV3R1bldjYWs4OWJHeFJWOXN2QnJheTQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">“今年100周年”神宮球場でプロ野球観戦！10種類以上から選べる東京ヤクルトスワローズ「年間シート」を紹介（TOKYO FM＋） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_d_l.gif" alt="中日龍" class="news-team-logo">
+                            <span class="team-news-name">中日龍</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5DbmttenJGR1pHYzVLNW9Sc1AzU0EwSmZsbm93WHNHcHBna2RiRm00c3ptMlFtREtNX05OWWcxemNhOTZiMElyUzE2TnpBNzdXazNWcVdBQVllQQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">12月2日(水) 中日ドラゴンズ『自由契約選手』公示一覧 新たな自由契約公示は無し - ドラ要素＠のもとけ</a><span class="news-source">— ドラ要素＠のもとけ</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZalNvVHlha3lNYWltdk9sMklfNEhaTEk4cUtFSk1aTGUycVlqdkNuQ05iMWpGQV9KQXRteEtyRDVyWGZNWkNoU2JqV3BWVHp3WnUzUjFvOWg4NnJ3VEVCVWttVzhEdVluOW16YzZwUlpNZFBnd2RzVTMwTVpKWjQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">中日ドラゴンズ90周年、巨人とOB戦 名勝負「10・8決戦」再び（読売新聞オンライン） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1CWmc4UVBNZUFoakp2QnhvOFc2YUItUXBzZm02UXU1M2U1SHlUYVBZWnQtXzBaaHI5SktJVlhlZ3AtZDlKOGZtM1VPTklXU1g3YjV1ZEpacUhOeTZIeTlPNkg4ZzRxbmJycWJ6dUlB?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">中日ドラゴンズ「早すぎる全選手の契約更改完了」舞台裏！昇給よりも「最新鋭の高級打撃マシン購入」でチーム改革 - au Webポータル</a><span class="news-source">— au Webポータル</span></li></ul>
+                    </div></div>
+                <h3 class="league-subtitle" style="color:var(--pacific);">◇ 太平洋聯盟</h3>
+                <div class="news-grid">
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_h_l.gif" alt="福岡軟銀鷹" class="news-team-logo">
+                            <span class="team-news-name">福岡軟銀鷹</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBrSUg4WVdSWlRScV9zdEtMMnRGMnRCTVhQa25Fb2Z6al9iZVJqeWhuX2VWSnZXc3NPcldxM1JaXzBYenAxVnozWTU1RVJXSjZjNFhMOGZDVnI5cHQwMloxOEJBZE8yTVBaSVlSZEJsemJNX2wxZHBZcnV0Rk9Mcnc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">【ホークス】「周東選手みたいになりたい」憧れのプロ野球選手と長崎の小学生３１５人が交流（長崎文化放送） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFBTVDBTUzJ6Y2dpMm9UaE5KN0gwUkFVZEwyYjh3MVpvVncxWGJtZzZCVFVlZ1Z2dmhVOWY4V2duTktiMkdSb3RqOF9haEswa2Ux?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">(株)コラントッテが福岡ソフトバンクホークス・正木智也選手（プロ野球）と アドバイザリー契約を締結 - Colantotte</a><span class="news-source">— Colantotte</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5ZN0xHcDhuazZZRlRIVk1FMEVianNDLXpDMWlUMHRiV2ZoakcwNmhUclVRWEFrS3oyemFSbW5fUHYtb3JHWlFZdFB1alh4bHVhalFLSw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">「思い切り足掻いてみたい」元ソフトバンクの”ドラ1右腕”がアカデミーコーチ退任を報告「11年間、本当にありがとうございました」 - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_f_l.gif" alt="北海道日本火腿鬥士" class="news-team-logo">
+                            <span class="team-news-name">北海道日本火腿鬥士</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOWlBQSFhSTHBWLURKdHhLaDByZTlmQV9aX0MwTzZ1bDFVSFZRdktHbmlOb3h4UG9objNNQVVWbi04azBpbW84dW9FbU5EUHNxd2dRUTRyeU9paUl0dkhuZkwyNTUtM2VUTEs2ZlN4aU1hcTk0UFNKWnN0a3FRaW9ZTERRSFdYQzdmcmxIdHBBN3NGc2FyNkJqeQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">日本ハム、北山亘基が契約更改「沢村賞を狙う」 将来的な米挑戦の意志も - サンスポ</a><span class="news-source">— 日刊體育</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBlNzVqa3lISTFBTE1yZGkyOEt0MFJxTFdsSUNzLUZEUEZqRkpCUVVPcWxTeFFjWnNJa0R6RGNZVWFfV0w2c2pkUjVKTmtDVHdua2pRSDRkTHNMa2c2UW5rRDB2N0tLdmJ2eTU2N0hnR1J5WVFLZEFTTE55Yw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">【日本ハム】新入団選手の背番号が決定 二刀流目指すドラ1・菰田陽生は「22」 10選手がファンの前に初登場 - 日テレNEWS NNN</a><span class="news-source">— 日テレNEWS NNN</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE11cWUxVzNBVllpOGtIQnJ6VC1XeVRocVh3RzJiNmpMd2tNLWYyTnNHYjFiV2FyVVNLSlpQSjZaTlVGdWRhOUNZNlFDMDR3TmFjODhEeQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">日本ハム、“キャリアハイ17発”の26歳内野手が契約更改 複数ポジションこなし「経験したことのない難しさ」 - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_e_l.gif" alt="東北樂天金鷲" class="news-team-logo">
+                            <span class="team-news-name">東北樂天金鷲</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE83QXZERXVmY0NGYTBVV0M4d2Vta1hIc0VraTZ4TC1EVHNPcm9JX3ZjLVFfMGdZR0pIREFvYUR4d0lVZGhvODlKUzJOcXJHNHJLZnZ5WFF2cXdLcjJMLWRPTVdJeGk3RHo1Z0xnV1JxUkJ6Ul8wUUZENTI4OS1DSG8?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">楽天、ボイトら助っ人4選手の残留決定 球団発表…今季24発のマッカスカーも来季契約（ベースボールチャンネル） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1QdnFhRUUwMkduNlQ2MnZKOVhic21WQ2Q2UkR0Yy1wMENaOHpPaURMTUlkRmlLTnM5eDBNdktsRTBsQkVjWVV6NGcwT0hTak5EdVdhZHNzTFZycTc3SWRTSDJ6N24yM1FBTjFhOGdHVWJVSTNfLXpMR25JYw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">【楽天】助っ人4選手と来季契約締結を発表 主砲ボイトは復活なるか マッカスカーとの共闘にも期待（2026年12月1日掲載） - 日テレNEWS NNN</a><span class="news-source">— 日テレNEWS NNN</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNTlNqeHFVWGt4RWhMSUhFUlBhYmJjRGQ4SFNzeldXeUxaX01KMjhYbFJiLXE5OVVDcXVmNVo1SXhUUjBna2JlYjZKOHhubVRBcXlRVERQZExZMlEwa2V6ZGd6dDBqZmRVWEo5bmdDeW9fUDlLMVRsVnZDeXFJbFo3ZHdKTGRFd2FGVFVCbjdhYzBoN0s1S2tKSjE1REtLUQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">楽天・小深田は1300万円減の7200万円で更改「悔しいシーズンになった」 - サンスポ</a><span class="news-source">— 日刊體育</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_l_l.gif" alt="埼玉西武獅" class="news-team-logo">
+                            <span class="team-news-name">埼玉西武獅</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5malFiZ0FOVkRMRW5vS2NTSEh3QmJqUjVfUTd3NU5fTEJvODdBMUZhTGNzNEVSWldiYnhkcVp4Y0RQNWdESVNOS1llZmFRQ1ZHRHJlNEt0MFdPRE9VeHVZNVd6N29FN2tFTnNHMlhOOHI2ajVQMVVKZW9sZWNnbXM?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">巨人から2年ぶり古巣復帰も… 西武の“出戻り戦士”が契約更改 移籍後は5試合の出場に（ベースボールチャンネル） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBNWHlLTlM0VFlIQ3BqV2J5UUFHMEZVT2o5T2NjOV8tTDBPTk5kYkhSWTk5TThpY0NlT1d2bnNreTRQY3puRXFUMUdlVzA0NERaMkl5Vi02cw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">規格外の2メートル超えも！？ プロ野球、2026年の日本人長身選手ランキングトップ6（2ページ目） - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPR3A0eWNJVkw2emFfMlBfamxvdlpSeC1XWUZuM0o3bEZDUVRtcTBXaUhSclFNaHA1RTd2VHdGTzR5cU91bm1HdlAzbFRVRmhEcWxqVWx1ZUF4cEIxUkhiWXU1RHp0dk5YNVQ1OGt5Si1JRjNDUHM5QkxsMktQQnU0S0NNdDI5bmVSTnc3SWg4R2dvLTNu?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">西武・平沢大河、倍増以上で更改「今年はすごく充実感がある1年」 - サンスポ</a><span class="news-source">— 日刊體育</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_b_l.gif" alt="歐力士猛牛" class="news-team-logo">
+                            <span class="team-news-name">歐力士猛牛</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9idmpKQ2ttN2pkakxMMlo0cjVlZ1d6dUxhUjFOcVBYbVdxdERjVWp0eG04VDY1QUpmRHBLc1BENXo0bzlMX1N4WVhheFlnbDFjZXA4V1JodUFsUl8tczlFS2djOE1fVlRC?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">外国人選手契約合意のお知らせ - オリックス・バファローズ</a><span class="news-source">— 歐力士猛牛</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFA0ZHh5V3oyeTNHcmpHZ2YzQzlOb0dIaXFWNHlVOGhFcnE1Y2JNbnZhV2k0T195R01yQlVESll4UEdsbGxabi1xR1Zhb1J6SlQ4cGZrNjc5WlBVUVQ0cjhuS1kxdzNXWnVpTWhWVDdaSHlVMVRPbWh1QUZ6ZklyNEk?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">「目標にされる選手をめざす」オリックスドラフト1位 角田楓斗投手（弘前市出身）入団会見（青森放送） - Yahoo!ニュース</a><span class="news-source">— Yahoo!新聞</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQbGJFaWhkZEk0UFhsd2swRXRaQTBiYmdMMWNRSzNQU0VGejN1Zmd1YnU2ckNiWURZVzAyNkNiMnhIUVFXYzdyc3dDb1pESDdDUThLcEZSaEJPbDJscnU3U0RobnhuanB2TWtXd2EybzZ0QVlHWlY2bm5XclZOMEpHTTJJaFZYRGVnVExZNE1EMkx3WG5rZEx3cC1B?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">オリックス・広岡大志が保留「球団との話の時間を重ねたい」 - サンスポ</a><span class="news-source">— 日刊體育</span></li></ul>
+                    </div>
+                    <div class="team-news-block">
+                        <div class="team-news-header">
+                            <img src="https://p.npb.jp/img/common/logo/2026/logo_m_l.gif" alt="千葉羅德海洋" class="news-team-logo">
+                            <span class="team-news-name">千葉羅德海洋</span>
+                        </div>
+                        <ul class="team-news-list"><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiSkFVX3lxTE1LcGg0eVFWbktfUzRGX2hndGlYVHNMS0I3X0MyOFhMd3BGYzNzdGFHT0Q3TFJRTEJTa3J1aGxnR29YTUpONjV3dElB?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">ロッテ、ジャクソンとルケーシーの来季契約合意を発表！！ - BASEBALL KING</a><span class="news-source">— BASEBALL KING</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE05UUtyNFJOanViMTZ2dzJxekFSYVBoWXNZT211OXhZdmktbS1pWVVxS1hQRWd1WVpiT1cyRWhweXBsNXhEZTVDeW9vUjFCTVJPcTV1SA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">ロッテ退団から1年、“星稜の元エース”が韓国へ！ 独立でMVP獲得…新天地のユニホーム姿を公開 - ベースボールチャンネル</a><span class="news-source">— 棒球頻道</span></li><li class="news-item"><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQaVJKMWZ2cWlma1o4ekUwNDdON1hBYmFkbnJjbHhPRklIVjV5S2N3T3JNTE05WmtRMUlTdVI5VzdDSGM0VF9jX1JBeVVraHEtZG9VUV9SZExwcVo0a251SW5KeG1XdS1UMTVOR0lrakE4cUpsOEhxZVBQcWc0eGx2TXBsbEhka2FfdjM4aVJOVHZOSURtaXdkdjAyVW5fUQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">【ロッテ】和製大砲・山口航輝と最多安打・西川史礁が打線牽引 サブロー監督1年目は5位｜プロ野球 - DAZN</a><span class="news-source">— DAZN</span></li></ul>
+                    </div></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>📰 《日職每日報》自動生成版 · 2026年12月02日</p>
+            <p>資料來源：NPB日本野球機構 / 日刊スポーツ / スポニチ / スポーツ報知 / Sports Bull / Baseball King / Full-Count</p>
+            <p>⚾ 本報僅留存最近兩週版本 · 自動生成時間：2026-12-02 12:01:05</p>
+            <a href="/ebooksforme/" class="back-link">← 返回圖書館報架</a>
+        </footer>
+    </div>
+</body>
+</html>
